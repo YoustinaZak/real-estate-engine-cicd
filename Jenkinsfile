@@ -20,7 +20,6 @@ pipeline {
             steps {
                 dir('backend') {
                     sh '''
-                        apt-get update && apt-get install -y python3-venv
                         python3 -m venv venv || true
                         . venv/bin/activate
                         python -m pip install --upgrade pip || true
@@ -35,7 +34,6 @@ pipeline {
             steps {
                 dir('frontend') {
                     sh '''
-                        apt-get update && apt-get install -y nodejs npm
                         npm install
                         npm run build
                     '''

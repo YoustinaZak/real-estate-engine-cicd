@@ -1,0 +1,50 @@
+- name: Configure Nginx
+  hosts: web
+  become: true
+
+  tasks:
+    - name: Update yum cache
+      yum:
+        name: "*"
+        state: latest
+
+    - name: Enable nginx in Amazon Linux extras
+      shell: amazon-linux-extras enable nginx1
+
+    - name: Clean yum cache
+      shell: yum clean metadata
+
+    - name: Install Nginx
+      yum:
+        name: nginx
+        state: present
+
+    - name: Enable Nginx
+      systemd:
+        name: nginx
+        enabled: yes
+
+    - name: Start Nginx
+      systemd:
+        name: nginx
+        state: started
+
+    - name: Configure Nginx reverse proxy
+      copy:
+        dest: /etc/nginx/conf.d/flask.conf
+        content: |
+          server {
+              listen 80;
+              server_name _;
+
+              location / {
+                  proxy_pass http://127.0.0.1:5000;
+                  proxy_set_header Host $host;
+                  proxy_set_header X-Real-IP $remote_addr;
+              }
+          }
+
+    - name: Restart Nginx
+      systemd:
+        name: nginx
+        state: restarted

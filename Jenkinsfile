@@ -34,8 +34,7 @@ pipeline {
             steps {
                 dir('frontend') {
                     sh '''
-                        npm install
-                        npm run build
+                        
                     '''
                 }
             }

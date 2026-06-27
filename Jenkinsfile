@@ -44,7 +44,6 @@ pipeline {
             steps {
                 sh '''
                     docker build -t $BACKEND_IMAGE:$TAG backend
-                    docker build -t $FRONTEND_IMAGE:$TAG frontend
                 '''
             }
         }

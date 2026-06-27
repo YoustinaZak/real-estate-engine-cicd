@@ -65,7 +65,6 @@ pipeline {
             steps {
                 sh '''
                     docker push $BACKEND_IMAGE:$TAG
-                    docker push $FRONTEND_IMAGE:$TAG
                 '''
             }
         }
